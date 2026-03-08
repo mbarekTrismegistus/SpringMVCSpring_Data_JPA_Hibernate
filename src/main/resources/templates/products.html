@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html th:replace="~{layout :: layout(~{::main})}">
+<head>
+    <title>Products</title>
+</head>
+<body>
+
+<main>
+    <div class="container mt-3">
+        <div class="card">
+            <div class="card-header">Liste des Produits</div>
+            <div class="card-body">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>ID</th><th>Name</th><th>Price</th><th>Quantity</th><th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="p : ${productList}">
+                            <td th:text="${p.id}"></td>
+                            <td th:text="${p.name}"></td>
+                            <td th:text="${p.price}"></td>
+                            <td th:text="${p.quantite}"></td>
+                            <td>
+                                <a onclick="return confirm('Êtes-vous sûr de vouloir supprimer ?')" 
+                                   class="btn btn-danger" th:href="@{/delete(id=${p.id})}">Delete</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>
