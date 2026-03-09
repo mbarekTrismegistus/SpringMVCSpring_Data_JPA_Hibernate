@@ -32,15 +32,14 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        http.formLogin(Customizer.withDefaults()); // Formulaire par défaut
+        http.formLogin(Customizer.withDefaults());
 
         http.authorizeHttpRequests(auth -> {
             auth.requestMatchers("/delete/**", "/newProduct/**", "/saveProduct/**").hasRole("ADMIN");
             auth.anyRequest().authenticated();
         });
 
-        // Gestion des erreurs d'accès (optionnelle mais faite dans le tutoriel)
-        http.exceptionHandling(eh -> eh.accessDeniedPage("/notAuthorized"));
+        http.exceptionHandling(eh -> eh.accessDeniedPage("/index"));
 
         return http.build();
     }

@@ -12,7 +12,9 @@
             <ul class="navbar-nav me-auto">
                 <li class="nav-item"><a class="nav-link" th:href="@{/index}">Home</a></li>
                 <li class="nav-item"><a class="nav-link" th:href="@{/index}">Products</a></li>
-                <li class="nav-item"><a class="nav-link" th:href="@{/newProduct}">New Product</a></li>
+                <li class="nav-item" sec:authorize="hasRole('ADMIN')">
+                    <a class="nav-link" th:href="@{/newProduct}">New Product</a>
+                </li>
             </ul>
         </div>
     </nav>

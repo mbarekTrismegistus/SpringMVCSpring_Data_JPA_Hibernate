@@ -22,7 +22,7 @@
                             <td th:text="${p.name}"></td>
                             <td th:text="${p.price}"></td>
                             <td th:text="${p.quantite}"></td>
-                            <td>
+                            <td sec:authorize="hasRole('ADMIN')">
                                 <a onclick="return confirm('Êtes-vous sûr de vouloir supprimer ?')" 
                                    class="btn btn-danger" th:href="@{/delete(id=${p.id})}">Delete</a>
                             </td>
